@@ -8,8 +8,7 @@ import {MdAnnouncement, MdOutlineAlternateEmail} from "react-icons/md";
 import {SiResearchgate, SiGooglescholar} from "react-icons/si";
 import {StaticImage} from "gatsby-plugin-image";
 import {H4, H6, InnerLink, P, Span,} from "./typography";
-import {initFlowbite } from 'flowbite'
-import {useEffect} from "react";
+import {useState} from "react";
 import {HiX} from "react-icons/hi";
 
 const MENU = {
@@ -21,9 +20,7 @@ const MENU = {
 }
 
 const Layout = ({activeLink, children}: { activeLink?: string, children: React.ReactNode }) => {
-    useEffect(() => {
-        initFlowbite();
-    }, []);
+    const [menuOpen, setMenuOpen] = useState(false)
 
     const {mdx, site} = useStaticQuery(graphql`
         query {
@@ -83,20 +80,21 @@ const Layout = ({activeLink, children}: { activeLink?: string, children: React.R
                     <div className="max-w-screen-lg flex flex-wrap items-center justify-between mx-auto p-4">
                         <Link to='/'>
                             <div className="flex items-center space-x-3">
-                                <StaticImage src={'../images/p4c-logo.png'} alt={'logo'} className='h-10 w-10'/>
+                                <StaticImage src={'../images/p4c-logo.png'} alt={'logo'} width={40} placeholder='none' loading='eager' className='h-10 w-10'/>
                             </div>
                         </Link>
                         <div className="flex md:order-2 space-x-3">
                             <button type="button"
                                     className="inline-flex items-center p-2 justify-center text-sm text-gray-500 rounded-lg md:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600"
                                     aria-controls="navbar"
-                                    data-collapse-toggle="navbar"
-                                    aria-expanded="false"
+                                    aria-label="Menu"
+                                    aria-expanded={menuOpen}
+                                    onClick={() => setMenuOpen(open => !open)}
                             >
                                 <FaBars className='w-6 h-6' aria-hidden='true'/>
                             </button>
                         </div>
-                        <div className="items-center justify-between hidden w-full md:flex md:w-auto md:order-1" id="navbar" aria-label='navbar'>
+                        <div className={`items-center justify-between ${menuOpen ? '' : 'hidden'} w-full md:flex md:w-auto md:order-1`} id="navbar" aria-label='navbar'>
                             <ul className="flex flex-col p-4 md:p-0 mt-4 font-medium border border-gray-100 rounded-lg bg-gray-50 md:space-x-8 md:flex-row md:mt-0 md:border-0 md:bg-white dark:bg-gray-800 md:dark:bg-gray-900 dark:border-gray-700">
                                 {
                                     Object.entries(MENU).map(entry =>

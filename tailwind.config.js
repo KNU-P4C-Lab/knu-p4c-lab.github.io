@@ -7,7 +7,8 @@ module.exports = {
         `./src/pages/**/*.{js,jsx,ts,tsx}`,
         `./src/components/**/*.{js,jsx,ts,tsx}`,
         `./posts/**/*.{md,mdx}`,
-        'node_modules/flowbite-react/lib/esm/**/*.js'
+        // Add a component here when you start using it
+        'node_modules/flowbite-react/lib/esm/components/{Banner,Button,Card,Modal,Timeline}/**/*.js'
     ],
     theme: {
         extend: {
@@ -21,13 +22,13 @@ module.exports = {
         },
         fontFamily: {
             sans: [
-                'Inter', '"Noto Sans KR"', '"Noto Sans"',  ...defaultTheme.fontFamily.sans
+                '"Inter Variable"', '"Noto Sans KR"',  ...defaultTheme.fontFamily.sans
             ],
             serif: [
-                '"Source Serif 4"', '"Noto Sans KR"', '"Noto Serif"', ...defaultTheme.fontFamily.serif
+                '"Source Serif 4 Variable"', '"Noto Sans KR"', ...defaultTheme.fontFamily.serif
             ],
             body: [
-                'Inter', '"Noto Sans KR"', '"Noto Sans"',  ...defaultTheme.fontFamily.sans
+                '"Inter Variable"', '"Noto Sans KR"',  ...defaultTheme.fontFamily.sans
             ],
             mono: [
                 '"Ubuntu Mono"',  ...defaultTheme.fontFamily.mono

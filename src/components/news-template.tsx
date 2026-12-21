@@ -1,5 +1,5 @@
 import React from "react";
-import {graphql, PageProps} from "gatsby";
+import {graphql, PageProps, HeadProps} from "gatsby";
 import Seo from "./seo";
 import Layout from "./layout";
 import {H2, Span} from "./typography";
@@ -9,7 +9,7 @@ const NewsTemplate = ({data, children}: PageProps<Queries.NewsTemplateQuery>) =>
     const { news } = data
 
     return (
-        <Layout activeLink='news'>
+        <Layout activeLink='News & Activities'>
             <div>
                 <div className='flex flex-col space-y-2 text-base font-serif mb-6'>
                     <Span className='leading-none text-gray-400 dark:text-gray-500'>
@@ -37,6 +37,6 @@ export const pageQuery = graphql`
     } 
 `
 
-export const Head = ({data}: PageProps<Queries.NewsTemplateQuery>) => <Seo title={`News - ${data.news?.frontmatter?.title}`}/>
+export const Head = ({data, location}: HeadProps<Queries.NewsTemplateQuery>) => <Seo pathname={location.pathname} title={`News - ${data.news?.frontmatter?.title}`}/>
 
 export default NewsTemplate;

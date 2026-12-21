@@ -1,5 +1,5 @@
 import React from 'react'
-import {PageProps, graphql} from 'gatsby'
+import {PageProps, graphql, HeadProps} from 'gatsby'
 import Layout from "./layout";
 import Seo from "./seo";
 import {H4, PFirst, Span} from "./typography";
@@ -53,15 +53,16 @@ export const pageQuery = graphql`
                 description
                 thumbnail {
                     image: childImageSharp {
-                        data: gatsbyImageData
+                        data: gatsbyImageData(width: 576)
                     }
                 }
             }
         }
     }
 `
-export const Head = ({data}: PageProps<Queries.ProjectTemplateQuery>) =>
+export const Head = ({data, location}: HeadProps<Queries.ProjectTemplateQuery>) =>
     <Seo
+        pathname={location.pathname}
         title={`Projects - ${data.project?.frontmatter?.title}`}
         description={data.project?.frontmatter?.description || ''}
     />

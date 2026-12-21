@@ -1,5 +1,5 @@
 import React from 'react'
-import {graphql, PageProps} from "gatsby";
+import {graphql, PageProps, HeadProps} from "gatsby";
 import Seo from "../components/seo";
 import Layout from "../components/layout";
 import {GatsbyImage, IGatsbyImageData, StaticImage} from "gatsby-plugin-image";
@@ -45,7 +45,7 @@ const ProjectItem = ({title, funding, startDate, endDate, description, thumbnail
                         alt={title}
                         image={thumbnail}
                         className='rounded-lg'
-                    /> : <StaticImage src='../images/p4c-logo-white.png' alt={title}
+                    /> : <StaticImage src='../images/p4c-logo-white.png' alt={title} width={200}
                                       className='rounded-lg'/>
                 }
             </div>
@@ -103,7 +103,7 @@ const Projects = ({data}: PageProps<Queries.ProjectPageQuery>) => {
 
 }
 
-export const Head = () => <Seo title='Projects'/>
+export const Head = ({location}: HeadProps) => <Seo pathname={location.pathname} title='Projects'/>
 
 export const pageQuery = graphql`
     query ProjectPage {
@@ -136,7 +136,7 @@ export const pageQuery = graphql`
                     description
                     thumbnail {
                         image: childImageSharp {
-                            data: gatsbyImageData
+                            data: gatsbyImageData(width: 200)
                         }
                     }
                 }

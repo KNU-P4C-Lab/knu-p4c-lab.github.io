@@ -1,6 +1,6 @@
 
 import React from "react";
-import {graphql, PageProps} from "gatsby";
+import {graphql, PageProps, HeadProps} from "gatsby";
 import Seo from "./seo";
 import Layout from "./layout";
 import {H2, H4} from "./typography";
@@ -35,6 +35,6 @@ export const pageQuery = graphql`
     } 
 `
 
-export const Head = ({data}: PageProps<Queries.NoticeTemplateQuery>) => <Seo title={`Notice - ${data.notice?.frontmatter?.title}`}/>
+export const Head = ({data, location}: HeadProps<Queries.NoticeTemplateQuery>) => <Seo pathname={location.pathname} title={`Notice - ${data.notice?.frontmatter?.title}`}/>
 
 export default NoticeTemplate;

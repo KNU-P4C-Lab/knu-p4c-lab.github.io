@@ -1,6 +1,6 @@
 import * as React from "react"
 import Seo from "../components/seo";
-import {graphql, PageProps} from "gatsby";
+import {graphql, PageProps, HeadProps} from "gatsby";
 import Layout from "../components/layout";
 import {
     Card,
@@ -137,8 +137,8 @@ const Index = ({ data }: PageProps<Queries.IndexPageQuery>) => {
     )
 }
 
-export const Head = () => <
-    Seo title='Main'
+export const Head = ({location}: HeadProps) => <
+    Seo pathname={location.pathname} title='Main'
 />
 
 export const pageQuery = graphql`

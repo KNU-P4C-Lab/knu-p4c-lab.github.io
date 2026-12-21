@@ -1,5 +1,5 @@
 import React, {useState} from 'react'
-import {graphql, PageProps} from "gatsby";
+import {graphql, PageProps, HeadProps} from "gatsby";
 import Seo from "../components/seo";
 import Layout from "../components/layout";
 import {Modal, ModalBody} from "flowbite-react";
@@ -190,7 +190,7 @@ const Publications = ({data}: PageProps<Queries.PublicationPageQuery>) => {
 
 }
 
-export const Head = () => <Seo title='Publications'/>
+export const Head = ({location}: HeadProps) => <Seo pathname={location.pathname} title='Publications'/>
 
 export const pageQuery = graphql`
     query PublicationPage {

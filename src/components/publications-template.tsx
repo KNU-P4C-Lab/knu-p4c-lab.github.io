@@ -1,5 +1,5 @@
 import React from 'react'
-import {PageProps, graphql} from 'gatsby'
+import {PageProps, graphql, HeadProps} from 'gatsby'
 import Layout from "./layout";
 import Seo from "./seo";
 import {A, H4, Span} from "./typography";
@@ -58,8 +58,9 @@ export const pageQuery = graphql`
     }
 `
 
-export const Head = ({data}: PageProps<Queries.PublicationTemplateQuery>) =>
+export const Head = ({data, location}: HeadProps<Queries.PublicationTemplateQuery>) =>
     <Seo
+        pathname={location.pathname}
         title={`Publication - ${data.publication?.frontmatter?.title}`}
     />
 

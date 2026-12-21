@@ -10,7 +10,7 @@ import {
 } from "flowbite-react";
 import {FaArrowRight, FaCalendar} from "react-icons/fa6";
 import LinkButton from "../components/link-button";
-import {graphql, PageProps} from "gatsby";
+import {graphql, PageProps, HeadProps} from "gatsby";
 import Seo from "../components/seo";
 import Layout from "../components/layout";
 
@@ -19,7 +19,7 @@ const News = ({data}: PageProps<Queries.NewsPageQuery>) => {
     const {news} = data
 
     return (
-        <Layout activeLink='News'>
+        <Layout activeLink='News & Activities'>
             <Timeline>
                 {news.nodes.map(node =>
                     <TimelineItem>
@@ -45,7 +45,7 @@ const News = ({data}: PageProps<Queries.NewsPageQuery>) => {
         </Layout>
     )
 }
-export const Head = () => <Seo title='News & Activities'/>
+export const Head = ({location}: HeadProps) => <Seo pathname={location.pathname} title='News & Activities'/>
 
 export const pageQuery = graphql`
     query NewsPage {

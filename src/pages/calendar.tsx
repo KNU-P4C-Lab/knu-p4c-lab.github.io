@@ -1,6 +1,6 @@
 import React from 'react'
 import Layout from "../components/layout";
-import {graphql, PageProps} from "gatsby";
+import {graphql, PageProps, HeadProps} from "gatsby";
 import Seo from "../components/seo";
 
 
@@ -26,6 +26,6 @@ export const pageQuery = graphql`
         }
     }
 `
-export const Head = () => <Seo title='Calendar'/>
+export const Head = ({location}: HeadProps) => <Seo pathname={location.pathname} title='Calendar'/>
 
 export default Calendar

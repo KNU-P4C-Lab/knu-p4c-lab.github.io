@@ -17,6 +17,8 @@ const DesignStudioItem = ({team, name, figma, video, slide, award}: {team: strin
             <div>
                 <iframe
                     src={video}
+                    title={`${name} video`}
+                    loading='lazy'
                     className='rounded-lg aspect-video w-full'
                 />
             </div>

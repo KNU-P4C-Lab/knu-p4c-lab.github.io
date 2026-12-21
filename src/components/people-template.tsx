@@ -1,5 +1,5 @@
 import React from 'react'
-import {PageProps, graphql} from 'gatsby'
+import {PageProps, graphql, HeadProps} from 'gatsby'
 import Layout from "./layout";
 import Seo from "./seo";
 import {H4, A, Span} from "./typography";
@@ -18,7 +18,7 @@ const PeopleTemplate = ({data, children}: PageProps<Queries.PeopleTemplateQuery>
                             alt={people.frontmatter.name || ''}
                             image={people.frontmatter.picture.image.data}
                             className='rounded-lg md:max-w-xs'
-                        /> : <StaticImage src='../images/placeholder.jpg' alt={people?.frontmatter?.name || ''}
+                        /> : <StaticImage src='../images/placeholder.jpg' alt={people?.frontmatter?.name || ''} width={320}
                                           className='rounded-lg md:max-w-xs'/>
                     }
 
@@ -54,7 +54,10 @@ export const pageQuery = graphql`
                 email
                 picture {
                     image: childImageSharp {
-                        data: gatsbyImageData
+                        data: gatsbyImageData(
+                            width: 640
+                            sizes: "(min-width: 768px) 320px, 100vw"
+                        )
                     }
                 }
                 startDate(formatString: "MMMM, YYYY")
@@ -69,7 +72,8 @@ export const pageQuery = graphql`
     }
 `
 
-export const Head = ({data}: PageProps<Queries.PeopleTemplateQuery>) => <Seo
+export const Head = ({data, location}: HeadProps<Queries.PeopleTemplateQuery>) => <Seo
+    pathname={location.pathname}
     title={`People - ${data.people?.frontmatter?.name}`}/>
 
 export default PeopleTemplate

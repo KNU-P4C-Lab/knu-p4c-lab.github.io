@@ -1,5 +1,5 @@
 import React from 'react'
-import {graphql, PageProps} from "gatsby";
+import {graphql, PageProps, HeadProps} from "gatsby";
 import Seo from "../components/seo";
 import Layout from "../components/layout";
 import {H3, Span, P, H5, InnerLink} from "../components/typography";
@@ -106,8 +106,8 @@ const Lectures = ({data}: PageProps<Queries.LecturePageQuery>) => {
 
 }
 
-export const Head = () =>
-    <Seo title='Lectures'/>
+export const Head = ({location}: HeadProps) =>
+    <Seo pathname={location.pathname} title='Lectures'/>
 
 export const pageQuery = graphql`
     query LecturePage {

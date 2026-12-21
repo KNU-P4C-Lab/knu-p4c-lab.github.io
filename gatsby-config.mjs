@@ -2,11 +2,9 @@ import {dirname} from "path"
 import {fileURLToPath} from "url"
 import remarkGfm from 'remark-gfm'
 import remarkExternalLinks from "remark-external-links"
-import remarkMath from "remark-math"
 import rehypeSlug from "rehype-slug"
 import rehypeAutolinkHeadings from "rehype-autolink-headings"
 import rehypeHighlight from 'rehype-highlight'
-import rehypeKatex from 'rehype-katex'
 import remarkEmoji from 'remark-emoji'
 import remarkFrontmatter from "remark-frontmatter";
 
@@ -77,7 +75,9 @@ const config = {
             resolve: 'gatsby-plugin-web-font-loader',
             options: {
                 google: {
-                    families: ['Ubuntu Mono', 'Inter', 'Source Serif 4', 'Noto Sans', 'Noto Sans KR', 'Noto Serif', 'Noto Serif KR']
+                    // Latin fonts are self-hosted in src/styles/global.css. Korean stays here because
+                    // its 100+ subset rules per weight would otherwise be inlined into every page.
+                    families: ['Noto Sans KR:400,700']
                 }
             }
         },
@@ -116,16 +116,18 @@ const config = {
                 mdxOptions: {
                     remarkPlugins: [
                         remarkGfm,
-                        remarkMath,
                         remarkEmoji,
-                        [remarkExternalLinks, {target: '_blank'}],
+                        [remarkExternalLinks, {target: '_blank', rel: ['noopener']}],
                         remarkFrontmatter
                     ],
                     rehypePlugins: [
                         rehypeSlug,
                         rehypeHighlight,
-                        rehypeKatex,
-                        rehypeAutolinkHeadings,
+                        [rehypeAutolinkHeadings, {
+                            behavior: 'append',
+                            properties: {className: ['heading-anchor'], ariaLabel: 'Link to this section'},
+                            content: {type: 'text', value: '#'}
+                        }],
                     ]
                 }
             },
