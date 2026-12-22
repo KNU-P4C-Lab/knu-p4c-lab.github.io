@@ -66,7 +66,7 @@ export const pageQuery = graphql`
             nodes {
                 frontmatter {
                     title
-                    dateTime(formatString: "hh:mm A, MMM Do, YYYY")
+                    dateTime(formatString: "MMMM Do, YYYY")
                     readMore
                 }
                 excerpt(pruneLength: 300)

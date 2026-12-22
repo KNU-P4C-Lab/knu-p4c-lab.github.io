@@ -19,6 +19,18 @@ const toSlug = (filePath) => {
     return slug
 }
 
+// Declared so that the notice can leave shortTitle out without breaking the build
+export const createSchemaCustomization = ({actions}) => {
+    actions.createTypes(`
+        type Mdx implements Node {
+            frontmatter: MdxFrontmatter
+        }
+        type MdxFrontmatter {
+            shortTitle: String
+        }
+    `)
+}
+
 export const onCreateNode = async ({ node, actions}) => {
     const { createNodeField } = actions
     if (node.internal.type === 'Mdx') {

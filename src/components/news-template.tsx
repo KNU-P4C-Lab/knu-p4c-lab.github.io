@@ -31,7 +31,7 @@ export const pageQuery = graphql`
         news: mdx(id: { eq: $id }) {
             frontmatter {
                 title
-                dateTime(formatString: "hh:mm A, MMM Do, YYYY")
+                dateTime(formatString: "MMMM Do, YYYY")
             }
         }
     } 

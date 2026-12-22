@@ -221,7 +221,7 @@ export const pageQuery = graphql`
                 frontmatter {
                     title
                     readMore
-                    dateTime(formatString: "hh:mm A, MMM Do, YYYY")
+                    dateTime(formatString: "MMMM Do, YYYY")
                 }
                 excerpt(pruneLength: 150)
                 fields {

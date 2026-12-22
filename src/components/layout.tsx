@@ -33,6 +33,7 @@ const Layout = ({activeLink, children}: { activeLink?: string, children: React.R
             ) {
                 frontmatter {
                     title
+                    shortTitle
                     activate
                 }
                 fields {
@@ -65,8 +66,9 @@ const Layout = ({activeLink, children}: { activeLink?: string, children: React.R
                                 className="flex w-full justify-between border-b border-gray-200 bg-gray-50 p-2 dark:border-gray-600 dark:bg-gray-700">
                                 <div className="mx-auto flex items-center">
                                     <P className="flex items-center text-sm">
-                                        <MdAnnouncement className="mr-4 h-4 w-4"/>
-                                        <Span>{mdx.frontmatter.title}&nbsp; </Span>
+                                        <MdAnnouncement className="mr-4 h-4 w-4 shrink-0 hidden sm:block"/>
+                                        <Span className="hidden sm:inline">{mdx.frontmatter.title}&nbsp; </Span>
+                                        <Span className="sm:hidden">{mdx.frontmatter.shortTitle || mdx.frontmatter.title}&nbsp; </Span>
                                         <InnerLink href={mdx.fields.sitePath}>Read More</InnerLink>
                                     </P>
                                 </div>
