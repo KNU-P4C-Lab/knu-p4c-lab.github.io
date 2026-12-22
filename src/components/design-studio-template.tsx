@@ -1,21 +1,44 @@
-import React from 'react'
+import React, {useEffect, useRef, useState} from 'react'
 import {FaFigma} from 'react-icons/fa'
 import {PiSlideshow} from "react-icons/pi";
 import {FaAward} from "react-icons/fa6";
 import {H6, Span} from "./typography";
 
+// The Google Drive player is never shorter than 300px, so a smaller frame cuts off its bottom, controls included.
+// A frame narrower than this is therefore laid out at this width (315px tall) and scaled down to fit.
+const MIN_PLAYER_WIDTH = 560
+
+const Video = ({src, title}: {src: string, title: string}) => {
+    const box = useRef<HTMLDivElement>(null)
+    const [width, setWidth] = useState<number>()
+
+    useEffect(() => {
+        if (!box.current) return
+        const observer = new ResizeObserver(([entry]) => setWidth(entry.contentRect.width))
+        observer.observe(box.current)
+        return () => observer.disconnect()
+    }, [])
+
+    const scale = width ? Math.min(1, width / MIN_PLAYER_WIDTH) : 1
+
+    return (
+        <div ref={box} className='relative aspect-video w-full overflow-hidden rounded-lg'>
+            <iframe
+                src={src}
+                title={title}
+                loading='lazy'
+                allowFullScreen
+                className='absolute left-0 top-0 origin-top-left'
+                style={{width: `${100 / scale}%`, height: `${100 / scale}%`, transform: `scale(${scale})`}}
+            />
+        </div>
+    )
+}
 
 const DesignStudioItem = ({team, name, figma, video, slide, award}: {team: string, name: string, figma: string, video: string, slide: string, award?: string | null}) => {
     return (
         <div className="flex flex-col p-4 bg-white space-y-4 border border-gray-200 rounded-lg dark:bg-gray-800 dark:border-gray-700">
-            <div>
-                <iframe
-                    src={video}
-                    title={`${name} video`}
-                    loading='lazy'
-                    className='rounded-lg aspect-video w-full'
-                />
-            </div>
+            <Video src={video} title={`${name} video`}/>
             <div>
                 <Span>Team {team}</Span>
                 <H6>{name}</H6>
