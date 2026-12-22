@@ -23,6 +23,7 @@ const PublicationItem = ({
                              issue,
                              pages,
                              doi,
+                             url,
                              year
                          }: {
     type: string,
@@ -37,6 +38,7 @@ const PublicationItem = ({
     issue?: number | string | null,
     pages?: string | null,
     doi?: string | null,
+    url?: string | null,
     year?: string | number | null
 
 }) => {
@@ -114,6 +116,9 @@ const PublicationItem = ({
                 {doi &&
                     <A href={`https://doi.org/${doi}`} className='font-serif'>DOI: {doi}</A>
                 }
+                {!doi && url &&
+                    <A href={url} aria-label={`Link to ${title}`} className='font-serif'>Link</A>
+                }
                 {words > 0 &&
                     <LinkButton to={sitePath}>
                         Read More
@@ -182,6 +187,7 @@ const Publications = ({data}: PageProps<Queries.PublicationPageQuery>) => {
                                         issue={node.frontmatter?.issue}
                                         pages={node.frontmatter?.pages}
                                         doi={node.frontmatter?.doi}
+                                        url={node.frontmatter?.url}
                                         year={node.frontmatter?.year}
                                     />
                                 </li>
@@ -232,6 +238,7 @@ export const pageQuery = graphql`
                     issue
                     pages
                     doi
+                    url
                     year: date(formatString: "YYYY")
                 }
             }

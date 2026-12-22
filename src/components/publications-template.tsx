@@ -8,7 +8,7 @@ import MdxTemplate from "./mdx-template";
 
 const PublicationTemplate = ({data, children}: PageProps<Queries.PublicationTemplateQuery>) => {
     const {publication} = data
-    const {title, date, type, authors, publisher, abbrev, volume, issue, pages, doi} = publication?.frontmatter || {}
+    const {title, date, type, authors, publisher, abbrev, volume, issue, pages, doi, url} = publication?.frontmatter || {}
     const pubAbbrev = publisher && abbrev ? `${publisher} (${abbrev})` : publisher
     const volIssue = volume && issue ? `${volume} (${issue})` : volume
     const pubLine = [pubAbbrev, volIssue, pages].filter(p => p !== undefined && p !== null).join(', ')
@@ -29,6 +29,9 @@ const PublicationTemplate = ({data, children}: PageProps<Queries.PublicationTemp
                     }
                     {doi &&
                         <A href={`https://doi.org/${doi}`}>DOI: {doi}</A>
+                    }
+                    {!doi && url &&
+                        <A href={url} aria-label={`Link to ${title}`}>Link</A>
                     }
                 </div>
                 <hr className='my-6'/>
@@ -54,6 +57,7 @@ export const pageQuery = graphql`
                 issue
                 pages
                 doi
+                url
             }
         }
     }
