@@ -72,7 +72,7 @@ const Layout = ({activeLink, children}: { activeLink?: string, children: React.R
                                         <InnerLink href={mdx.fields.sitePath}>Read More</InnerLink>
                                     </P>
                                 </div>
-                                <Banner.CollapseButton color="gray" className="border-0 bg-transparent text-gray-500 dark:text-gray-400">
+                                <Banner.CollapseButton aria-label="Close notice" color="gray" className="border-0 bg-transparent text-gray-500 dark:text-gray-400">
                                     <HiX className="h-4 w-4"/>
                                 </Banner.CollapseButton>
                             </div>
@@ -82,7 +82,7 @@ const Layout = ({activeLink, children}: { activeLink?: string, children: React.R
                     <div className="max-w-screen-lg flex flex-wrap items-center justify-between mx-auto p-4">
                         <Link to='/'>
                             <div className="flex items-center space-x-3">
-                                <StaticImage src={'../images/p4c-logo.png'} alt={'logo'} width={40} placeholder='none' loading='eager' className='h-10 w-10'/>
+                                <StaticImage src={'../images/p4c-logo.png'} alt='P4C Lab home' width={40} placeholder='none' loading='eager' className='h-10 w-10'/>
                             </div>
                         </Link>
                         <div className="flex md:order-2 space-x-3">
@@ -148,23 +148,23 @@ const Layout = ({activeLink, children}: { activeLink?: string, children: React.R
                         <div className="sm:flex sm:items-center sm:justify-between">
                             <Span className='text-sm'>© 2023 {site.siteMetadata.title}</Span>
                             <div className="flex space-x-6 sm:justify-center">
-                                <a href={`mailto:${site.siteMetadata.email}`}
+                                <a href={`mailto:${site.siteMetadata.email}`} aria-label='Email'
                                    className='text-gray-500 hover:text-gray-900 dark:hover:text-white'>
                                     <MdOutlineAlternateEmail className='h-5 w-5'/>
                                 </a>
-                                <a href={`${site.siteMetadata.github}`} target='_blank'
+                                <a href={`${site.siteMetadata.github}`} target='_blank' aria-label='GitHub'
                                    className='text-gray-500 hover:text-gray-900 dark:hover:text-white'>
                                     <FaGithub className='h-5 w-5'/>
                                 </a>
-                                <a href={`${site.siteMetadata.researchGate}`} target='_blank'
+                                <a href={`${site.siteMetadata.researchGate}`} target='_blank' aria-label='ResearchGate'
                                    className='text-gray-500 hover:text-gray-900 dark:hover:text-white'>
                                     <SiResearchgate className='h-5 w-5'/>
                                 </a>
-                                <a href={`${site.siteMetadata.googleScholar}`} target='_blank'
+                                <a href={`${site.siteMetadata.googleScholar}`} target='_blank' aria-label='Google Scholar'
                                    className='text-gray-500 hover:text-gray-900 dark:hover:text-white'>
                                     <SiGooglescholar className='h-5 w-5'/>
                                 </a>
-                                <Link to='/calendar'
+                                <Link to='/calendar' aria-label='Calendar'
                                    className='text-gray-500 hover:text-gray-900 dark:hover:text-white'>
                                     <FaCalendarDays className='h-5 w-5'/>
                                 </Link>

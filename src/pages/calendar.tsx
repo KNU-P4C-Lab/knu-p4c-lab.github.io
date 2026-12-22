@@ -11,6 +11,7 @@ const Calendar = ({data}: PageProps<Queries.CalendarPageQuery>) => {
                 data.site?.siteMetadata?.calendar &&
                 <iframe
                     src={data.site.siteMetadata.calendar}
+                    title='P4C Lab calendar'
                     className='bg-transparent rounded-lg w-full h-[800px] p'/>
             }
         </Layout>

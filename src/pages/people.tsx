@@ -24,7 +24,7 @@ const PeopleItem = ({name, position, email, homepage, sitePath, picture}: {name:
             </div>
 
             <div className='flex items-start text-gray-500 space-x-3'>
-                <a href={`mailto:${email}`}
+                <a href={`mailto:${email}`} aria-label={`Email ${name}`}
                    className='text-gray-500 hover:text-gray-900 dark:hover:text-white'>
                     <MdOutlineAlternateEmail className='h-5 w-5'/>
                 </a>
@@ -32,10 +32,12 @@ const PeopleItem = ({name, position, email, homepage, sitePath, picture}: {name:
                     homepage ?
                         <a target='_blank'
                            href={homepage}
+                           aria-label={`Homepage of ${name}`}
                            className='text-gray-500 hover:text-gray-900 dark:hover:text-white'>
                             <MdHome className='h-5 w-5'/>
                         </a> :
                         <Link to={sitePath!!}
+                           aria-label={`Profile of ${name}`}
                            className='text-gray-500 hover:text-gray-900 dark:hover:text-white'>
                             <MdHome className='h-5 w-5'/>
                         </Link>

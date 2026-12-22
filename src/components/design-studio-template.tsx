@@ -29,11 +29,13 @@ const DesignStudioItem = ({team, name, figma, video, slide, award}: {team: strin
             <div className='flex items-start text-gray-500 space-x-3'>
                 <a target='_blank'
                    href={figma}
+                   aria-label={`Figma prototype of ${name}`}
                    className='text-gray-500 hover:text-gray-900 dark:hover:text-white'>
                     <FaFigma className='h-5 w-5'/>
                 </a>
                 <a target='_blank'
                    href={slide}
+                   aria-label={`Slides of ${name}`}
                    className='text-gray-500 hover:text-gray-900 dark:hover:text-white'>
                     <PiSlideshow className='h-5 w-5'/>
                 </a>
