@@ -12,7 +12,7 @@ publisher: Adjunct Proceedings of the 2015 ACM International Joint Conference on
 abbrev: UbiComp/ISWC'15 Adjunct
 volume:
 issue:
-pages: 221 -- 224
+pages: 221 - 224
 doi: 10.1145/2800835.2800928
 ---
 # Abstract

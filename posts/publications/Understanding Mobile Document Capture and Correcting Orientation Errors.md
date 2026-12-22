@@ -13,7 +13,7 @@ publisher: International Journal of Human-Computer Studies
 abbrev: 
 volume: 104
 issue:
-pages: 64 -- 79
+pages: 64 - 79
 doi: 10.1016/j.ijhcs.2017.03.004
 ---
 # Abstract

@@ -12,7 +12,7 @@ publisher: Proceedings of the 2016 ACM International Joint Conference on Pervasi
 abbrev: UbiComp '16
 volume:
 issue:
-pages: 805 -- 816
+pages: 805 - 816
 doi: 10.1145/2971648.2971756
 ---
 

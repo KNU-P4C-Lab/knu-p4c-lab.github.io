@@ -40,11 +40,11 @@ description: "This course covers theoretical backgrounds and practical implement
 
 ### Individual ML Competitions via Kaggle (75%)
 - Round 0 – Being Familiar with Kaggle (5%)
-- Round 1 – TBA (11%)
-- Round 2 – TBA (11%)
-- Round 3 – TBA (11%)
-- Round 4 – TBA (11%)
-- Round 5 – TBA (11%)
+- Round 1 (11%)
+- Round 2 (11%)
+- Round 3 (11%)
+- Round 4 (11%)
+- Round 5 (11%)
 - Round 6 – Human Activity Recognition (15%)
 
 ### Attendance (10%)

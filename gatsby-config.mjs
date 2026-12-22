@@ -16,7 +16,7 @@ const SITE_METADATA = {
     siteUrl: `https://knu-p4c-lab.github.io`,
     slogan: 'Better Behavior with Computing',
     fullTitle: 'Pervasive, Persuasive, Personalized, Positive Computing (P4C) Lab',
-    description: `The Pervasive, Persuasive, Personalized, Positive Computing (P4C) Lab is a human-computer interaction research group at Kangwon National University, South Korea. We use data from phones, wearables, and everyday devices to understand people’s states, behaviors, and contexts, and design support for positive behavior change.`,
+    description: `The Pervasive, Persuasive, Personalized, and Positive Computing Laboratory (P4C Lab) is an interdisciplinary human-computer interaction (HCI) research group at Kangwon National University, South Korea. By integrating ubiquitous technologies, artificial intelligence, behavioral psychology, and economics, we develop adaptive and engaging digital interventions that promote holistic well-being and support lasting, positive behavior change.`,
     keywords: 'pervasive computing, persuasive computing, personalization, positive computing, human-computer interaction, human-ai interaction',
     address: [
         'Kangwon National University (Chuncheon Campus)',

@@ -64,8 +64,7 @@ const Index = ({ data }: PageProps<Queries.IndexPageQuery>) => {
                         </div>
                         <div className='pl-16'>
                             <H4 className='first-letter:text-4xl first-letter:dark:text-primary-100'>Pervasive</H4>
-                            <P className='mt-2 leading-7'>Our research artifact is implemented
-                                on mobile and ubiquitous devices to allow anyone to access it anywhere.</P>
+                            <P className='mt-2 leading-7'>Deploying technologies on mobile and ubiquitous devices for seamless, anytime-anywhere access</P>
                         </div>
                     </div>
                     <div className='relative'>
@@ -74,8 +73,7 @@ const Index = ({ data }: PageProps<Queries.IndexPageQuery>) => {
                         </div>
                         <div className='pl-16'>
                             <H4 className='first-letter:text-4xl first-letter:dark:text-primary-100'>Persuasive</H4>
-                            <P className='mt-2 leading-7'>We primarily aims to bring about a
-                                change in the behavior and attitude of people.</P>
+                            <P className='mt-2 leading-7'>Designing interactive systems aimed at encouraging meaningful changes in people's behaviors and attitudes</P>
                         </div>
                     </div>
                     <div className='relative'>
@@ -84,9 +82,7 @@ const Index = ({ data }: PageProps<Queries.IndexPageQuery>) => {
                         </div>
                         <div className='pl-16'>
                             <H4 className='first-letter:text-4xl first-letter:dark:text-primary-100'>Personalized</H4>
-                            <P className='mt-2 leading-7'>There is no "one-size-fits-all"; we
-                                want to convince people in a personalized way, tailored to their individual needs and
-                                preferences.</P>
+                            <P className='mt-2 leading-7'>Moving beyond "one-size-fits-all" by tailoring interventions to each user's unique needs and preferences</P>
                         </div>
                     </div>
                     <div className='relative'>
@@ -95,8 +91,7 @@ const Index = ({ data }: PageProps<Queries.IndexPageQuery>) => {
                         </div>
                         <div className='pl-16'>
                             <H4 className='first-letter:text-4xl first-letter:dark:text-primary-100'>Positive</H4>
-                            <P className='mt-2 leading-7'>Last but not least, we try to ensure
-                                that we guide people towards positive outcomes.</P>
+                            <P className='mt-2 leading-7'>Creating technology that nurtures psychological well-being, resilience, and human flourishing</P>
                         </div>
                     </div>
                 </div>

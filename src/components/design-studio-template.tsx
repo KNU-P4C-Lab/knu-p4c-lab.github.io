@@ -40,7 +40,7 @@ const DesignStudioItem = ({team, name, figma, video, slide, award}: {team: strin
         <div className="flex flex-col p-4 bg-white space-y-4 border border-gray-200 rounded-lg dark:bg-gray-800 dark:border-gray-700">
             <Video src={video} title={`${name} video`}/>
             <div>
-                <Span>Team {team}</Span>
+                <Span>{team}</Span>
                 <H6>{name}</H6>
             </div>
             {
