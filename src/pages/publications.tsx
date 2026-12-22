@@ -3,7 +3,8 @@ import {graphql, PageProps, HeadProps} from "gatsby";
 import Seo from "../components/seo";
 import Layout from "../components/layout";
 import {Modal, ModalBody} from "flowbite-react";
-import {H6, Span, P, TextLink, A} from "../components/typography";
+import {H2, H6, Span, P, TextLink, A} from "../components/typography";
+import Authors from "../components/authors";
 import {FaArrowRight} from "react-icons/fa6";
 import LinkButton from "../components/link-button";
 
@@ -96,13 +97,13 @@ const PublicationItem = ({
 
             <div className="flex flex-col items-start text-sm font-serif space-y-2">
                 <Span className='font-serif leading-none text-gray-400 dark:text-gray-500'>{date}</Span>
-                <H6 className='capitalize items-center font-sans'>
+                <H6 className='items-center font-sans'>
                     {title}
                     <button onClick={() => setOpenModal(true)}><TextLink className='text-sm ml-1'>[BIB]</TextLink>
                     </button>
                 </H6>
                 {authors &&
-                    <Span className='leading-1'>{authors.join(', ')} </Span>
+                    <Authors names={authors}/>
                 }
                 {
                     publisher &&
@@ -127,6 +128,10 @@ const PublicationItem = ({
 const Publications = ({data}: PageProps<Queries.PublicationPageQuery>) => {
     const {publications} = data
     const [tab, setTab] = useState('all')
+
+    const nodes = publications.nodes.filter(node => tab === 'all' || node.frontmatter?.type === tab)
+    // The query sorts by date, so the years come out newest first
+    const years = Array.from(new Set(nodes.map(node => node.frontmatter?.year)))
 
     return (
         <Layout activeLink='publications'>
@@ -158,31 +163,32 @@ const Publications = ({data}: PageProps<Queries.PublicationPageQuery>) => {
                         )
                     }
                 </ul>
-                <ul className='mt-12 space-y-8'>
-                    {
-                        publications.nodes.filter(node =>
-                            tab === 'all' ? true : node.frontmatter?.type === tab
-                        ).map(node =>
-                            <li>
-                                <PublicationItem
-                                    type={node.frontmatter?.type || 'misc'}
-                                    title={node.frontmatter?.title || ''}
-                                    date={node.frontmatter?.date || ''}
-                                    authors={node.frontmatter?.authors}
-                                    words={node.fields?.timeToRead?.words || 0}
-                                    sitePath={node.fields?.sitePath || ''}
-                                    publisher={node.frontmatter?.publisher}
-                                    abbrev={node.frontmatter?.abbrev}
-                                    volume={node.frontmatter?.volume}
-                                    issue={node.frontmatter?.issue}
-                                    pages={node.frontmatter?.pages}
-                                    doi={node.frontmatter?.doi}
-                                    year={node.frontmatter?.year}
-                                />
-                            </li>
-                        )
-                    }
-                </ul>
+                {years.map(year =>
+                    <section key={year} className='mt-12 grid gap-6 md:grid-cols-[6rem_1fr]'>
+                        <H2 className='text-2xl leading-none'>{year}</H2>
+                        <ul className='space-y-8'>
+                            {nodes.filter(node => node.frontmatter?.year === year).map(node =>
+                                <li key={node.fields?.sitePath}>
+                                    <PublicationItem
+                                        type={node.frontmatter?.type || 'misc'}
+                                        title={node.frontmatter?.title || ''}
+                                        date={node.frontmatter?.date || ''}
+                                        authors={node.frontmatter?.authors}
+                                        words={node.fields?.timeToRead?.words || 0}
+                                        sitePath={node.fields?.sitePath || ''}
+                                        publisher={node.frontmatter?.publisher}
+                                        abbrev={node.frontmatter?.abbrev}
+                                        volume={node.frontmatter?.volume}
+                                        issue={node.frontmatter?.issue}
+                                        pages={node.frontmatter?.pages}
+                                        doi={node.frontmatter?.doi}
+                                        year={node.frontmatter?.year}
+                                    />
+                                </li>
+                            )}
+                        </ul>
+                    </section>
+                )}
             </div>
 
         </Layout>
@@ -217,7 +223,7 @@ export const pageQuery = graphql`
                 }
                 frontmatter {
                     title
-                    date(formatString: "MMMM Do, YYYY")
+                    date(formatString: "MMMM D")
                     type
                     authors
                     publisher

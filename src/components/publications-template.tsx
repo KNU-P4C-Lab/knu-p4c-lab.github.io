@@ -3,6 +3,7 @@ import {PageProps, graphql, HeadProps} from 'gatsby'
 import Layout from "./layout";
 import Seo from "./seo";
 import {A, H4, Span} from "./typography";
+import Authors from "./authors";
 import MdxTemplate from "./mdx-template";
 
 const PublicationTemplate = ({data, children}: PageProps<Queries.PublicationTemplateQuery>) => {
@@ -16,9 +17,9 @@ const PublicationTemplate = ({data, children}: PageProps<Queries.PublicationTemp
             <div>
                 <div className='flex flex-col items-start space-y-2 text-base font-serif'>
                     <Span className='leading-none text-gray-400 dark:text-gray-500'>{date || ''}</Span>
-                    <H4 className='capitalize font-sans'>[{type}] {title}</H4>
+                    <H4 className='font-sans'>[<span className='capitalize'>{type}</span>] {title}</H4>
                     {authors &&
-                        <Span className='leading-1'>{authors.join(', ')} </Span>
+                        <Authors names={authors}/>
                     }
                     {
                         publisher &&
