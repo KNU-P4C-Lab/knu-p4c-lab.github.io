@@ -50,7 +50,7 @@ export const pageQuery = graphql`
 export const Head = ({data, location}: HeadProps<Queries.LectureTemplateQuery>) =>
     <Seo
         pathname={location.pathname}
-        title={`Lecture - ${data.lecture?.frontmatter?.year} ${data.lecture?.frontmatter?.title}`}
+        title={`Lecture - ${[data.lecture?.frontmatter?.year, data.lecture?.frontmatter?.title].filter(Boolean).join(' ')}`}
         description={data.lecture?.frontmatter?.description || ''}
     />
 

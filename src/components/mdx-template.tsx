@@ -26,7 +26,7 @@ const MdxTemplate = ({children} : {children: React.ReactNode})  => {
     }
 
     return (
-        <article className='max-w-full dark:format-invert format'>
+        <article className='max-w-full break-words dark:format-invert format'>
             <MDXProvider components={component}>{children}</MDXProvider>
         </article>
     )
