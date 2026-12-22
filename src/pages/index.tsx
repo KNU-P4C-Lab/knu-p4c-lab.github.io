@@ -1,6 +1,7 @@
 import * as React from "react"
 import Seo from "../components/seo";
-import {graphql, PageProps, HeadProps} from "gatsby";
+import {graphql, Link, PageProps, HeadProps} from "gatsby";
+import {StaticImage} from "gatsby-plugin-image";
 import Layout from "../components/layout";
 import {
     Card,
@@ -25,14 +26,36 @@ const Index = ({ data }: PageProps<Queries.IndexPageQuery>) => {
             {
                 /** About **/
             }
-            <div className='pt-12'>
-                <div className='mx-auto max-w-3xl md:text-center'>
-                    <H1 className='tracking-tight text-gray-900 dark:text-primary-100'>
-                        {site?.siteMetadata?.slogan}
-                    </H1>
-                    <P className='mt-6 leading-8 text-gray-700 dark:text-gray-100 font-serif'>
-                        {site?.siteMetadata?.description}
-                    </P>
+            <div>
+                {/** On wide screens the hero is as wide as the navigation bar **/}
+                <div className='grid items-center gap-12 md:grid-cols-2 xl:-mx-[72px]'>
+                    <div>
+                        <H1 className='text-balance tracking-tight text-gray-900 dark:text-primary-100'>
+                            {site?.siteMetadata?.slogan}
+                        </H1>
+                        <P className='mt-6 text-gray-700 dark:text-gray-100 font-serif'>
+                            {site?.siteMetadata?.description}
+                        </P>
+                        <div className='mt-8 flex flex-wrap gap-3 text-sm font-medium'>
+                            <Link to='/publications'
+                                  className='rounded-lg border border-gray-900 bg-gray-900 px-5 py-3 text-white hover:bg-gray-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-900 focus-visible:ring-offset-2 dark:border-white dark:bg-white dark:text-gray-900 dark:hover:bg-gray-200 dark:focus-visible:ring-white dark:focus-visible:ring-offset-gray-900'>
+                                View publications
+                            </Link>
+                            <Link to='/notice'
+                                  className='rounded-lg border border-gray-300 px-5 py-3 text-gray-900 hover:bg-gray-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-900 focus-visible:ring-offset-2 dark:border-gray-600 dark:text-white dark:hover:bg-gray-800 dark:focus-visible:ring-white dark:focus-visible:ring-offset-gray-900'>
+                                Join the lab
+                            </Link>
+                        </div>
+                    </div>
+                    <StaticImage
+                        src='../images/hero.webp'
+                        alt='Illustration of a home from sunrise to night. Threads of light rise from phones, wristbands, a watch, a home sensor, and a tablet, and weave into a ribbon showing people resting, moving, and being together.'
+                        width={480}
+                        sizes='(min-width: 1280px) 472px, (min-width: 896px) 400px, (min-width: 768px) 45vw, 100vw'
+                        loading='eager'
+                        className='w-full rounded-lg'
+                        imgClassName='rounded-lg'
+                    />
                 </div>
                 <div className='mt-24 grid grid-cols-1 gap-12 md:grid-cols-2'>
                     <div className='relative'>
