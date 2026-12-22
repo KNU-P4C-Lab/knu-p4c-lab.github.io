@@ -4,7 +4,7 @@ date: 2016-07-26
 type: journal
 authors:
   - Woohyeok Choi
-  - Jeungmin Oh
+  - Jeongmin Oh
   - Taiwoo Park
   - Seongjun Kang
   - Miri Moon

@@ -6,9 +6,9 @@ authors:
   - Sueun Jang
   - Youngseok Seo
   - Woohyeok Choi
-  - Uicine Lee
+  - Uichin Lee
 publisher: "Proceedings of the 2025 CHI Conference on Human Factors in Computing Systems"
-abbrev: CHI' 25
+abbrev: CHI '25
 volume: 
 issue: 
 pages: Article No. 1188

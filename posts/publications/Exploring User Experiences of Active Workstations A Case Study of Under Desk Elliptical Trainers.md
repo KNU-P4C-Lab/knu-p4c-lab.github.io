@@ -7,7 +7,7 @@ authors:
   - Aejin Song
   - Darren Edge
   - Masaaki Fukumoto
-  - and Uichin Lee
+  - Uichin Lee
 publisher: Proceedings of the 2016 ACM International Joint Conference on Pervasive and Ubiquitous Computing
 abbrev: UbiComp '16
 volume:

@@ -5,7 +5,7 @@ type: poster
 authors:
 - Woohyeok Choi
 - Joohyun Kim
-- Jeungmin Oh
+- Jeongmin Oh
 - Darren Edge
 - Uichin Lee
 publisher: Adjunct Proceedings of the 2015 ACM International Joint Conference on Pervasive and Ubiquitous Computing and Proceedings of the 2015 ACM International Symposium on Wearable Computers

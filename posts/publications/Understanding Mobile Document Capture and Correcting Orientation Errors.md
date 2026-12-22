@@ -3,7 +3,7 @@ title: Understanding Mobile Document Capture and Correcting Orientation Errors
 date: 2017-08-01
 type: journal
 authors:
-  - Jeungmin Oh
+  - Jeongmin Oh
   - Joohyun Kim
   - Myungjoon Kim
   - Woohyeok Choi

@@ -6,10 +6,10 @@ authors:
   - Taiwoo Park
   - Inseok Hwang
   - Jeongmin Oh
-  - Seungjun Kang
+  - Seongjun Kang
   - Woohyeok Choi
   - Miri Moon
-  - Junewha Song
+  - Junehwa Song
   - Uichin Lee
 publisher: "South Korea Patent, 10-1579380"
 abbrev: 
