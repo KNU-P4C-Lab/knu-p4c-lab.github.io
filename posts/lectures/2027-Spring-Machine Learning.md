@@ -276,7 +276,7 @@ description: "This course covers theoretical backgrounds and practical implement
 ---
 
 ## Week 16
-### June 16 — Final Remark
+### June 15 — Final Remark
 * [Lecture]()
 
 
